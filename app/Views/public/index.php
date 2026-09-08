@@ -24,7 +24,7 @@
             <?php foreach ($kamarTersedia as $kamar) : ?>
                 <div class="col-md-4">
                     <div class="card room-card shadow-sm h-100">
-                        <div class="room-thumb" <?php if (! empty($kamar['foto_kamar'])) : ?>style="background-image: url('<?= base_url('uploads/kamar/' . $kamar['foto_kamar']) ?>'); background-size: cover; background-position: center;"<?php endif; ?>>
+                        <div class="room-thumb" <?php if (! empty($kamar['foto_kamar'])) : ?>style="background-image: url('<?= base_url('uploads/kamar/' . $kamar['foto_kamar']) ?>'); background-size: cover; background-position: center;" <?php endif; ?>>
                             <?php if (empty($kamar['foto_kamar'])) : ?>
                                 <i class="bi bi-door-open"></i>
                             <?php endif; ?>
@@ -42,16 +42,16 @@
                                 <p class="small text-muted mb-3"><?= esc($kamar['fasilitas']) ?></p>
                             <?php endif; ?>
                             <?php if (! session()->get('logged_in')) : ?>
-    <!-- Kalau belum login, arahkan ke halaman login -->
-    <a href="<?= base_url('login') ?>" class="btn btn-dark w-100">
-        <i class="bi bi-box-arrow-in-right"></i> Login untuk Ajukan Sewa
-    </a>
-<?php else : ?>
-    <!-- Kalau sudah login, buka modal form sewa -->
-    <button type="button" class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#formSewaModal<?= $kamar['id'] ?>">
-        <i class="bi bi-send"></i> Ajukan Sewa
-    </button>
-<?php endif; ?>
+                                <!-- Kalau belum login, arahkan ke halaman login -->
+                                <a href="<?= base_url('login') ?>" class="btn btn-dark w-100">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login untuk Ajukan Sewa
+                                </a>
+                            <?php else : ?>
+                                <!-- Kalau sudah login, buka modal form sewa -->
+                                <button type="button" class="btn btn-dark w-100" data-bs-toggle="modal" data-bs-target="#formSewaModal<?= $kamar['id'] ?>">
+                                    <i class="bi bi-send"></i> Ajukan Sewa
+                                </button>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
